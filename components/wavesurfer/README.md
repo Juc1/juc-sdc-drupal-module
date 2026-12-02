@@ -21,6 +21,9 @@ An interactive SoundCloud-style audio waveform player component for Drupal Singl
 | :--- | :--- | :---: | :---: | :--- |
 | `src` | `string` | **Yes** | &mdash; | URL or relative path to the MP3 audio file |
 | `downloadable` | `boolean` | No | `true` | Show or hide the inline download button |
+| `peaks` | `array` \| `string` | No | `null` | Pre-computed peak amplitude values (or JSON string) for instant waveform rendering without downloading audio |
+| `duration` | `number` \| `string` | No | `null` | Total audio duration in seconds |
+| `duration_formatted` | `string` | No | `'0:00'` | Formatted duration string (e.g. `'19:04'`) displayed initially before playback starts |
 
 ## Usage in Twig
 
@@ -28,6 +31,15 @@ An interactive SoundCloud-style audio waveform player component for Drupal Singl
 {# Basic usage #}
 {{ include('juc_sdc:wavesurfer', {
   src: 'https://example.com/audio/episode-1.mp3'
+}) }}
+
+{# With pre-computed peaks & formatted duration (instant ~10ms load) #}
+{{ include('juc_sdc:wavesurfer', {
+  src: mp3_url,
+  peaks: item.peaks,
+  duration: item.duration,
+  duration_formatted: item.duration_formatted,
+  downloadable: true
 }) }}
 
 {# Without download button #}
