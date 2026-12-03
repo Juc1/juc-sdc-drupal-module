@@ -57,28 +57,34 @@
 
 <figure class="w-full">
   <div class="{{ container_classes }}">
-    {% block media %}
-      {% if url is not empty %}
-        <a href="{{ url }}" class="{{ link_class }}">
-          {% include 'canvas:image' ignore missing with {
-            src: media.src,
-            alt: media.alt,
-            class: img_class ~ ' group-hover:scale-105 duration-300',
-            width: media.width,
-            height: media.height,
-            loading: 'eager'
-          } only %}
-        </a>
-      {% else %}
+    {#
+      Removed the legacy `{% block media %}...{% endblock %}` wrapper that was
+      carried over from the theme template. Drupal's SDC Twig compiler treats
+      any `{% block %}` as a component slot and throws a Twig\Error\SyntaxError
+      unless it is declared under `slots:` in `image.component.yml` (and `media`
+      cannot be declared as a slot because it is already a prop). Rendering the
+      image markup directly keeps `juc_sdc:image` prop-only and Canvas-valid.
+    #}
+    {% if url is not empty %}
+      <a href="{{ url }}" class="{{ link_class }}">
         {% include 'canvas:image' ignore missing with {
           src: media.src,
           alt: media.alt,
-          class: img_class,
+          class: img_class ~ ' group-hover:scale-105 duration-300',
           width: media.width,
-          height: media.height
+          height: media.height,
+          loading: 'eager'
         } only %}
-      {% endif %}
-    {% endblock %}
+      </a>
+    {% else %}
+      {% include 'canvas:image' ignore missing with {
+        src: media.src,
+        alt: media.alt,
+        class: img_class,
+        width: media.width,
+        height: media.height
+      } only %}
+    {% endif %}
   </div>
   {% if caption %}
     <figcaption class="block py-1 text-sm lg:py-2 lg:text-base">
