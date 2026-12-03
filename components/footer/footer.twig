@@ -1,0 +1,169 @@
+{#
+/**
+ * @file
+ * Site footer component (`juc_sdc:footer`).
+ *
+ * Moved from `pagesoh/components/custom/footer/footer.twig` into `juc_sdc` so
+ * the component is provided by a module instead of a theme. Preserves the exact
+ * 3-column top band + 2-column utility bottom band and all 4 Canvas slots
+ * (`footer_first`, `footer_last`, `footer_utility_first`, `footer_utility_last`).
+ */
+#}
+{# Normalize footer_classes - handle both array and string formats #}
+{% set additional_classes = footer_classes|default('') %}
+{% if additional_classes is iterable %}
+  {% set additional_classes = additional_classes|join(' ') %}
+{% endif %}
+
+{% set footer_variants = html_cva(base: ['flex', 'flex-col']) %}
+
+{% set footer_top_variants =
+  html_cva(
+    base: [
+      'flex w-full flex-col justify-between gap-8 py-8',
+      'md:grid md:grid-cols-3 md:items-start md:gap-8',
+      '[&_li]:text-lg',
+      'border-t border-border'
+    ]
+  )
+%}
+
+{% set footer_bottom_variants =
+  html_cva(
+    base: [
+      'flex w-full flex-col gap-2 py-3 [&_li]:text-xs [&_li]:md:text-sm [&_li]:xl:text-md',
+      'md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:gap-6 md:py-4',
+      'border-t border-border'
+    ]
+  )
+%}
+
+{% set footer_bottom_col_variants =
+  html_cva(
+    base: ['site-footer--bottom-col'],
+    variants: {
+      align: {
+        left: '',
+        right: ['md:flex md:justify-end']
+      }
+    }
+  )
+%}
+
+<section class="site-footer container mx-auto px-4">
+  <div class="{{ footer_variants.apply({}, additional_classes) }}">
+    <div class="{{ footer_top_variants.apply({}) }}">
+      {# Column 1: LMU and DFG on the left (centered within column) #}
+      <div class="footer--col-supported flex w-full flex-col items-center gap-3 text-center">
+        <p class="font-medium text-foreground">
+          Podcast supported by:
+        </p>
+        <div class="flex w-full flex-col items-center gap-4">
+          <a
+            href="https://www.lmu.de"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex w-1/2 shrink-0 items-center justify-center md:w-auto"
+            title="LMU Munich"
+          >
+            <img
+              class="h-auto w-full max-w-full object-contain md:h-16 md:max-h-16 md:w-auto"
+              width="360"
+              height="180"
+              src="/sites/default/files/images/logos/lmu.svg"
+              alt="LMU Munich"
+            />
+          </a>
+          <a
+            href="https://www.dfg.de"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-8 flex w-3/4 shrink-0 items-center justify-center md:w-auto"
+            title="DFG - Deutsche Forschungsgemeinschaft"
+          >
+            <img
+              class="h-auto w-full max-w-full object-contain md:h-8 md:max-h-8 md:w-auto"
+              width="329"
+              height="42"
+              src="/sites/default/files/images/logos/dfg.svg"
+              alt="DFG - Deutsche Forschungsgemeinschaft"
+            />
+          </a>
+        </div>
+      </div>
+
+      {# Column 2: 2 icons and RSS feed below, centred in the middle #}
+      {% if block('footer_first') is defined %}
+        <div
+          class="footer--col-middle flex w-full flex-col items-center justify-center gap-4 text-center [&_.badge]:mx-auto [&_.badge]:self-center [&_.branding]:h-8 [&_.flex-row]:justify-center [&_.flex-row]:self-center"
+        >
+          {% block footer_first %}
+            {# Slot for components. #}
+          {% endblock %}
+        </div>
+      {% endif %}
+
+      {# Column 3: Cloudflare on the right (centered within column) #}
+      <div class="footer--col-protected flex w-full flex-col items-center gap-3 text-center">
+        <p class="font-medium text-foreground">
+          Website protected by:
+        </p>
+        <div class="flex w-full flex-col items-center">
+          <a
+            href="https://www.cloudflare.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex w-1/2 shrink-0 items-center justify-center md:w-auto"
+            title="Cloudflare"
+          >
+            <img
+              class="h-auto w-full max-w-full rounded-lg object-contain md:h-16 md:max-h-16 md:w-auto"
+              width="360"
+              height="180"
+              src="/sites/default/files/images/logos/cloudflare.png"
+              alt="Cloudflare"
+            />
+          </a>
+        </div>
+        {% set footer_last_content %}
+          {% block footer_last %}
+
+          {% endblock %}
+        {% endset %}
+        {% if footer_last_content|trim is not empty %}
+          {{ footer_last_content }}
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="{{ footer_bottom_variants.apply({}) }}">
+      {% if block('footer_utility_first') is defined %}
+        <div
+          class="{{
+          footer_bottom_col_variants.apply({
+            align: 'left'
+          })
+          }}"
+        >
+          {% block footer_utility_first %}
+            {# Slot for components. #}
+          {% endblock %}
+        </div>
+      {% endif %}
+
+      {% if block('footer_utility_last') is defined %}
+        <div
+          class="{{
+          footer_bottom_col_variants.apply({
+            align: 'right'
+          })
+          }}"
+        >
+          {% block footer_utility_last %}
+            {# Slot for components. #}
+          {% endblock %}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

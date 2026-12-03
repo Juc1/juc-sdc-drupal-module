@@ -1,0 +1,26 @@
+# Moved from pagesoh theme (`components/custom/footer`) into `juc_sdc` so all
+# active SDCs are provided by a module rather than a theme.
+# Kept the `align` prop and all 4 slot machine names (`footer_first`,
+# `footer_last`, `footer_utility_first`, `footer_utility_last`) identical so
+# Canvas page variants and regions migrate cleanly.
+"$schema": "https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json"
+name: Footer
+group: Custom
+status: stable
+props:
+  type: object
+  properties:
+    align:
+      type: boolean
+      title: Display links horizontally
+      examples:
+        - true
+slots:
+  footer_first:
+    title: Branding & Social
+  footer_last:
+    title: Call to action
+  footer_utility_first:
+    title: Utility links
+  footer_utility_last:
+    title: Copyright text

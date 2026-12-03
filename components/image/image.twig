@@ -1,0 +1,88 @@
+{#
+/**
+ * @file
+ * Responsive image component (`juc_sdc:image`).
+ *
+ * Moved from `pagesoh/components/custom/image/image.twig` into `juc_sdc` so the
+ * component is provided by a module instead of a theme. Renders a responsive
+ * `<figure>` wrapping `canvas:image` with optional aspect ratio, corner radius,
+ * hover-zoom link wrapper, and `<figcaption>`.
+ */
+#}
+{% set has_radius = radius is not empty ? 'yes' : 'no' %}
+{% set has_url = url is not empty ? 'yes' : 'no' %}
+
+{#
+  Customization: Removed `cq-full` from base.
+  The theme utility `cq-full` (width: 100cqw; margin-inline: calc(-50cqw + 50%))
+  causes images inside flex containers, groups, columns, or cards to either break
+  out into full viewport width or collapse to 0x0 in browsers (Safari/Firefox)
+  where cqw evaluates to 0 without an inline-size container query context.
+#}
+{% set image_container =
+  html_cva(
+    base: 'w-full',
+    variants: {
+      size: {
+        auto: 'aspect-auto',
+        '2:1': 'aspect-2/1',
+        '16:9': 'aspect-16/9',
+        '3:2': 'aspect-3/2',
+        '4:3': 'aspect-4/3',
+        '1:1': 'aspect-1/1'
+      },
+      hasRadius: {
+        yes: 'overflow-hidden',
+        no: 'rounded-none'
+      },
+      radius: {
+        small: 'rounded-sm',
+        large: 'rounded-xl md:rounded-2xl',
+        'extra-large': 'rounded-[24px] md:rounded-[32px]'
+      }
+    }
+  )
+%}
+
+{% set container_classes =
+  image_container.apply({
+    size: size|default('auto'),
+    hasRadius: has_radius,
+    radius: radius
+  })
+%}
+{% set is_auto = (size|default('auto')) == 'auto' %}
+{% set img_class = is_auto ? 'w-full h-auto' : 'object-cover w-full h-full' %}
+{% set link_class = is_auto ? 'group block w-full h-auto' : 'group block w-full h-full' %}
+
+<figure class="w-full">
+  <div class="{{ container_classes }}">
+    {% block media %}
+      {% if url is not empty %}
+        <a href="{{ url }}" class="{{ link_class }}">
+          {% include 'canvas:image' ignore missing with {
+            src: media.src,
+            alt: media.alt,
+            class: img_class ~ ' group-hover:scale-105 duration-300',
+            width: media.width,
+            height: media.height,
+            loading: 'eager'
+          } only %}
+        </a>
+      {% else %}
+        {% include 'canvas:image' ignore missing with {
+          src: media.src,
+          alt: media.alt,
+          class: img_class,
+          width: media.width,
+          height: media.height
+        } only %}
+      {% endif %}
+    {% endblock %}
+  </div>
+  {% if caption %}
+    <figcaption class="block py-1 text-sm lg:py-2 lg:text-base">
+      {{ caption }}
+    </figcaption>
+  {% endif %}
+</figure>

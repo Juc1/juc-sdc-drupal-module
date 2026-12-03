@@ -1,0 +1,136 @@
+{#
+/**
+ * @file
+ * Responsive site navbar component (`juc_sdc:navbar`).
+ *
+ * Moved from `pagesoh/components/custom/navbar/navbar.twig` into `juc_sdc` so
+ * the component is provided by a module instead of a theme.
+ * Updated mobile close ('x') and hamburger ('list') icon includes from the old
+ * theme path `@pagesoh/components/custom/icon/icon.twig` to the module SDC
+ * `juc_sdc:icon` so this component has zero dependency on the `pagesoh` theme.
+ */
+#}
+{% set dropdown_menu =
+  html_cva(
+    base: [
+      'navbar--dropdown-menu',
+      'flex flex-col items-stretch justify-start gap-2 md:flex-row md:items-center md:justify-center',
+      'max-h-full',
+      'overflow-auto md:overflow-visible'
+    ]
+  )
+%}
+
+{% set dropdown_menu_classes = dropdown_menu.apply({}) %}
+
+<div class="navbar relative z-[500] container mx-auto mb-8 flex items-center justify-between gap-4 p-2 px-4 md:py-4">
+  {# 1. LEFT LOGO: Fluid 80% width with natural auto-height on mobile, fixed height on desktop #}
+  <div class="navbar--logo flex max-w-[80%] flex-1 items-center sm:max-w-xs md:max-w-none md:flex-initial">
+    <a href="{{ front_page|default('/') }}" class="flex h-auto w-full items-center md:h-16 md:w-auto" rel="home" title="{{ 'Home'|t }}">
+      {% if site_logo %}
+        <img class="h-auto w-full object-contain md:h-full md:w-auto" src="{{ file_url(site_logo) }}" alt="{{ site_name|default('Home') }}" />
+      {% else %}
+        <img
+          class="h-auto w-full object-contain md:h-full md:w-auto"
+          src="/sites/default/files/logo-pagesoh-horizontal.png"
+          alt="{{ site_name|default('Home') }}"
+        />
+      {% endif %}
+    </a>
+  </div>
+
+  {# 2. MIDDLE NAVIGATION MENU: Centered on desktop, drawer on mobile #}
+  <div
+    class="navbar--menu fixed inset-0 top-[calc(var(--drupal-displace-offset-top,0px)+var(--gin-toolbar-height,0px)-var(--navbar-scroll-top,0px))] grid shrink-1 grow-1 grid-cols-[1fr] grid-rows-[auto_1fr_auto] flex-col items-stretch justify-start bg-background pb-8 md:static md:flex md:h-auto md:flex-1 md:flex-row md:items-center md:justify-center md:bg-transparent md:pb-0"
+  >
+    {# Top bar of mobile drawer (mobile only) #}
+    <div
+      class="navbar--modal-top relative z-[500] col-span-1 col-start-1 row-span-1 row-start-1 container mx-auto flex w-full justify-between p-2 md:hidden"
+    >
+      <div class="navbar--modal-logo flex min-h-[44px] flex-1 flex-col items-start justify-center md:hidden">
+        <a href="{{ front_page|default('/') }}" class="flex h-10 items-center" rel="home">
+          {% if site_logo %}
+            <img class="h-full max-h-full w-auto object-contain" src="{{ file_url(site_logo) }}" alt="{{ site_name|default('Home') }}" />
+          {% else %}
+            <img
+              class="h-full max-h-full w-auto object-contain"
+              src="/sites/default/files/logo-pagesoh-horizontal.png"
+              alt="{{ site_name|default('Home') }}"
+            />
+          {% endif %}
+        </a>
+      </div>
+
+      <button
+        class="navbar--hide-menu flex h-[44px] w-[44px] flex-0 cursor-pointer items-center justify-center p-2 md:hidden"
+        aria-label="{{ 'Hide menu'|t }}"
+      >
+        {# Swapped from '@pagesoh/components/custom/icon/icon.twig' to module SDC 'juc_sdc:icon'. #}
+        {{
+          include(
+            'juc_sdc:icon',
+            {
+              icon: 'x',
+              icon_size: 'medium'
+            }
+          )
+        }}
+      </button>
+    </div>
+
+    {# Middle Menu links container #}
+    <div
+      class="navbar--dropdown-menu-wrapper relative col-span-1 col-start-1 row-span-1 row-start-2 container mx-auto min-h-0 w-full flex-1 mt-8 p-2 px-4 after:pointer-events-none after:absolute after:bottom-0 after:z-3 after:h-24 after:w-full after:bg-linear-to-b after:from-transparent after:to-background after:content-[''] md:mt-0 md:flex md:justify-center md:p-0 md:after:content-none"
+    >
+      <div class="{{ dropdown_menu_classes }}">
+        {% block navigation %}
+
+        {% endblock %}
+      </div>
+    </div>
+  </div>
+
+  {# 3. RIGHT LOGOS: Hidden on mobile (< md), only shows on md+ screens #}
+  <div class="navbar--logo-right hidden shrink-0 items-center justify-end md:flex">
+    <a href="https://www.lmu.de" target="_blank" rel="noopener noreferrer" class="mr-8 flex h-12 shrink-0 items-center md:h-16" title="LMU Munich">
+      <img
+        class="h-full max-h-full w-auto object-contain"
+        width="362"
+        height="171"
+        src="/sites/default/files/images/logos/lmu.svg"
+        alt="LMU Munich"
+      />
+    </a>
+    <a
+      href="https://www.dfg.de"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex h-12 shrink-0 items-center md:h-16"
+      title="DFG - Deutsche Forschungsgemeinschaft"
+    >
+      <img
+        class="h-full max-h-full w-auto object-contain"
+        width="912"
+        height="588"
+        src="/sites/default/files/images/logos/dfg2.svg"
+        alt="DFG - Deutsche Forschungsgemeinschaft"
+      />
+    </a>
+  </div>
+
+  {# 4. MOBILE HAMBURGER BUTTON (Mobile only, hidden on md+) #}
+  <div class="navbar--hamburger-container flex min-h-[44px] min-w-[44px] shrink-0 grow-0 items-center justify-center md:hidden">
+    <button class="navbar--hamburger flex cursor-pointer items-center justify-center" aria-label="{{ 'Show menu'|t }}">
+      {# Swapped from '@pagesoh/components/custom/icon/icon.twig' to module SDC 'juc_sdc:icon'. #}
+      {{
+        include(
+          'juc_sdc:icon',
+          {
+            icon: 'list',
+            icon_size: 'medium'
+          }
+        )
+      }}
+    </button>
+  </div>
+</div>

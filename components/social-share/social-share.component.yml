@@ -1,0 +1,52 @@
+# Moved from pagesoh theme (`components/custom/social-share`) into `juc_sdc` so
+# reusable SDCs are provided by a module instead of a theme.
+# Added optional `button_container_classes` prop (already consumed by
+# social-share.twig and passed by node--podcast-episode--full.html.twig) so it
+# passes strict Drupal 11 SDC schema validation.
+"$schema": "https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json"
+name: Social Share
+group: Custom
+status: stable
+props:
+  type: object
+  properties:
+    url:
+      type: string
+      title: Share URL
+      description: The canonical URL to share.
+      examples:
+        - "https://pagesofhistorypodcast.net/1-lorraine-daston-philology-science"
+    title:
+      type: string
+      title: Share Title
+      description: The title or headline to share.
+      examples:
+        - "Episode title"
+    heading:
+      type: string
+      title: Heading label
+      default: "Share on:"
+      examples:
+        - "Share on:"
+    heading_classes:
+      type: string
+      title: Heading classes
+      description: CSS classes for the heading label.
+    button_classes:
+      type: string
+      title: Button classes
+      description: CSS classes passed down to daisy-button.
+    button_container_classes:
+      type: string
+      title: Button container classes
+      description: CSS classes for the flex container wrapping the share buttons.
+    size:
+      type: string
+      title: Button size
+      enum:
+        - xs
+        - sm
+        - md
+        - lg
+        - xl
+      default: lg
