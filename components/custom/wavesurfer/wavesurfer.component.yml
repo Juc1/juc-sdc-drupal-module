@@ -22,3 +22,38 @@ props:
       default: true
       examples:
         - true
+    peaks:
+      # Top-level `type` array is required by Drupal 11's ComponentValidator::validateDefinition()
+      # (line 98), which reads `$schema['properties'][$prop]['type']` directly and throws an
+      # InvalidComponentException when a prop relies solely on `oneOf` without a top-level `type`.
+      type:
+        - array
+        - string
+      title: Pre-computed Waveform Peaks
+      description: "Array of peak amplitude values (or JSON-encoded string) for instant rendering without downloading audio."
+      oneOf:
+        - type: array
+          items:
+            type: number
+        - type: string
+      examples:
+        - [0.1, 0.45, 0.8, 0.3, 0.1]
+    duration:
+      # Top-level `type` array satisfies Drupal 11 ComponentValidator::validateDefinition()
+      # while preserving the union of numeric seconds or formatted/string numeric input.
+      type:
+        - number
+        - string
+      title: Audio Duration
+      description: "Total audio duration in seconds."
+      oneOf:
+        - type: number
+        - type: string
+      examples:
+        - 1144.5
+    duration_formatted:
+      type: string
+      title: Formatted Duration
+      description: "Formatted duration string (e.g. '19:04' or '0:00') displayed initially before playback starts."
+      examples:
+        - "19:04"

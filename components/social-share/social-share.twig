@@ -1,0 +1,91 @@
+{#
+/**
+ * @file
+ * Social Share Component (`juc_sdc:social-share`).
+ *
+ * Moved from `pagesoh/components/custom/social-share/social-share.twig` into
+ * `juc_sdc` so it is provided by a module instead of a theme.
+ * Provides lightweight, privacy-friendly sharing to Facebook and Bluesky using
+ * `daisyui_sdc:daisy-button`.
+ *
+ * @props:
+ * - url (string): Canonical URL to share (defaults to current URL).
+ * - title (string): Title/text to share.
+ * - heading (string): Label displayed before buttons (default: "Share on:").
+ * - heading_classes (string): CSS classes for the heading label.
+ * - button_classes (string): CSS classes passed down to daisy-button.
+ * - button_container_classes (string): CSS classes for the buttons container.
+ * - size (string): Button size 'xs', 'sm', 'md', 'lg', 'xl' (default: 'lg').
+ */
+#}
+
+{% set share_url =
+  url
+    |render
+    |striptags
+    |trim
+    |default(
+      url(
+        '<current>',
+        {},
+        {
+          absolute: true
+        }
+      )
+        |render
+        |striptags
+        |trim
+    )
+%}
+{% set share_title = title|render|striptags|trim %}
+{% set btn_size = size|default('lg') %}
+{% set heading_label = heading|default('Share on:'|t) %}
+{% set heading_classes = heading_classes|default('mb-4 font-sans text-base md:text-lg font-semibold tracking-wider text-base-content/80 uppercase text-center sm:text-left') %}
+{% set btn_classes = button_classes|default('w-[60%] sm:w-auto') %}
+{% set container_classes = button_container_classes|default('flex w-full flex-col items-center gap-6 sm:w-auto sm:flex-row sm:items-center sm:gap-4') %}
+
+<div class="social-share" aria-label="{{ 'Social sharing options'|t }}">
+  {% if heading_label is not empty %}
+    <h3 class="{{ heading_classes }}">{{ heading_label }}</h3>
+  {% endif %}
+
+  <div class="{{ container_classes }}">
+    {{
+      include(
+        'daisyui_sdc:daisy-button',
+        {
+          label: 'Facebook',
+          url: 'https://www.facebook.com/sharer/sharer.php?u=' ~ (share_url|url_encode),
+          style: 'neutral',
+          variant: 'outline',
+          size: btn_size,
+          icon: 'facebook-logo-fill',
+          tooltip: 'Share on Facebook'|t,
+          title: 'Share on Facebook'|t,
+          open_in_new_tab: true,
+          button_classes: btn_classes,
+          aria_label: 'Share on Facebook (opens in new tab)'|t
+        }
+      )
+    }}
+
+    {{
+      include(
+        'daisyui_sdc:daisy-button',
+        {
+          label: 'Bluesky',
+          url: 'https://bsky.app/intent/compose?text=' ~ (share_title|url_encode) ~ '%20' ~ (share_url|url_encode),
+          style: 'neutral',
+          variant: 'outline',
+          size: btn_size,
+          icon: 'butterfly-fill',
+          tooltip: 'Share on Bluesky'|t,
+          title: 'Share on Bluesky'|t,
+          open_in_new_tab: true,
+          button_classes: btn_classes,
+          aria_label: 'Share on Bluesky (opens in new tab)'|t
+        }
+      )
+    }}
+  </div>
+</div>

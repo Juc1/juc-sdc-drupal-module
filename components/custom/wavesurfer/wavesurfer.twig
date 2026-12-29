@@ -5,6 +5,9 @@
  *
  * @prop src (string): Audio MP3 URL.
  * @prop downloadable (boolean): Whether to display the download button (default: true).
+ * @prop peaks (array|string): Pre-computed peak amplitude values for instant rendering.
+ * @prop duration (number|string): Total audio duration in seconds.
+ * @prop duration_formatted (string): Formatted duration string (e.g. '19:04').
  */
 #}
 
@@ -13,12 +16,15 @@
 {% set audio_src = src|default(url)|default('')|render|striptags|trim %}
 {% set show_download = downloadable is not defined or downloadable ? true : false %}
 {% set player_attributes = attributes is defined and attributes is not empty ? attributes : create_attribute() %}
+{% set peaks_data = peaks is defined and peaks ? (peaks is iterable ? peaks|json_encode : peaks) : '' %}
+{% set duration_data = duration is defined and duration ? duration : '' %}
+{% set formatted_duration = duration_formatted is defined and duration_formatted ? duration_formatted : '0:00' %}
 
 {% if audio_src is not empty %}
   <div {{ player_attributes.addClass('player-wrapper', 'card', 'bg-base-100', 'border', 'border-base-300', 'shadow-sm', 'rounded-box', 'w-full', 'box-border', 'px-4', 'pt-8', 'pb-4', 'sm:px-6', 'sm:pt-11', 'sm:pb-6') }}>
     <div class="player-container flex items-start gap-4 w-full">
-      <!-- Native streaming audio element: enables instant progressive playback in 1-2s -->
-      <audio class="player-audio hidden" src="{{ audio_src }}" preload="metadata" playsinline></audio>
+      <!-- Native streaming audio element: only connects to remote audio host when user clicks Play -->
+      <audio class="player-audio hidden" src="{{ audio_src }}" preload="none" playsinline></audio>
 
       <!-- Circular Play/Pause button placed inline before the waveform -->
       <button
@@ -43,6 +49,8 @@
         <div
           class="waveform group relative w-full min-h-12 cursor-pointer bg-transparent rounded-md overflow-hidden"
           data-url="{{ audio_src }}"
+          data-peaks="{{ peaks_data }}"
+          data-duration="{{ duration_data }}"
         >
           <!-- Hover bar indicating scrub position under cursor -->
           <div class="hover pointer-events-none absolute inset-y-0 left-0 z-10 w-0 mix-blend-overlay bg-white/50 opacity-0 transition-opacity duration-200 group-hover:opacity-100"></div>
@@ -82,7 +90,7 @@
           </div>
 
           <div class="duration flex-1 text-right text-xs font-medium text-primary bg-transparent leading-none tabular-nums whitespace-nowrap select-none">
-            0:00
+            {{ formatted_duration }}
           </div>
         </div>
       </div>

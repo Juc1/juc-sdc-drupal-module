@@ -1,0 +1,62 @@
+# Moved from pagesoh theme (`components/custom/image`) into `juc_sdc` so all
+# reusable SDCs live in modules rather than themes.
+# Updated `group` to `Custom` and added `status: stable` to match `juc_sdc`
+# conventions while keeping every prop name and enum identical for drop-in Canvas
+# migration.
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Image
+group: Custom
+status: stable
+props:
+  type: object
+  properties:
+    media:
+      $ref: json-schema-definitions://canvas.module/image
+      title: Image
+      type: object
+      examples:
+        - src: "assets/pexels-felix-mittermeier-1209650.jpg"
+          alt: "A purple, cloudy sky reflected on a calm lake"
+          width: 1920
+          height: 1014
+    size:
+      title: Aspect ratio
+      description: "Use 'Natural / Auto' unless you want the image to be cropped / re-shaped to a different aspect ratio."
+      type: string
+      enum:
+        - auto
+        - "2:1"
+        - 16:9
+        - 3:2
+        - 4:3
+        - 1:1
+      meta:enum:
+        auto: "Natural / Auto"
+        2:1: "2×1"
+        16:9: "16×9"
+        3:2: "3×2"
+        4:3: "4×3"
+        1:1: Square
+      default: "auto"
+      examples:
+        - "auto"
+    radius:
+      title: Corner radius
+      type: string
+      enum:
+        - small
+        - large
+        - extra-large
+      meta:enum:
+        small: Small
+        large: Large
+        extra-large: Extra large
+      examples:
+        - "small"
+    caption:
+      title: Caption
+      type: string
+    url:
+      type: string
+      title: Link
+      format: uri-reference
