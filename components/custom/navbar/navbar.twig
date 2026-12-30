@@ -1,13 +1,13 @@
 {#
 /**
  * @file
- * Responsive site navbar component (`juc_sdc:navbar`).
+ * Responsive site navbar component (`juc_sdc_drupal_module:navbar`).
  *
- * Moved from `pagesoh/components/custom/navbar/navbar.twig` into `juc_sdc` so
+ * Moved from `pagesoh/components/custom/navbar/navbar.twig` into `juc_sdc_drupal_module` so
  * the component is provided by a module instead of a theme.
  * Updated mobile close ('x') and hamburger ('list') icon includes from the old
  * theme path `@pagesoh/components/custom/icon/icon.twig` to the module SDC
- * `juc_sdc:icon` so this component has zero dependency on the `pagesoh` theme.
+ * `juc_sdc_drupal_module:icon` so this component has zero dependency on the `pagesoh` theme.
  */
 #}
 {% set dropdown_menu =
@@ -65,10 +65,10 @@
         class="navbar--hide-menu flex h-[44px] w-[44px] flex-0 cursor-pointer items-center justify-center p-2 md:hidden"
         aria-label="{{ 'Hide menu'|t }}"
       >
-        {# Swapped from '@pagesoh/components/custom/icon/icon.twig' to module SDC 'juc_sdc:icon'. #}
+        {# Swapped from '@pagesoh/components/custom/icon/icon.twig' to module SDC 'juc_sdc_drupal_module:icon'. #}
         {{
           include(
-            'juc_sdc:icon',
+            'juc_sdc_drupal_module:icon',
             {
               icon: 'x',
               icon_size: 'medium'
@@ -121,10 +121,10 @@
   {# 4. MOBILE HAMBURGER BUTTON (Mobile only, hidden on md+) #}
   <div class="navbar--hamburger-container flex min-h-[44px] min-w-[44px] shrink-0 grow-0 items-center justify-center md:hidden">
     <button class="navbar--hamburger flex cursor-pointer items-center justify-center" aria-label="{{ 'Show menu'|t }}">
-      {# Swapped from '@pagesoh/components/custom/icon/icon.twig' to module SDC 'juc_sdc:icon'. #}
+      {# Swapped from '@pagesoh/components/custom/icon/icon.twig' to module SDC 'juc_sdc_drupal_module:icon'. #}
       {{
         include(
-          'juc_sdc:icon',
+          'juc_sdc_drupal_module:icon',
           {
             icon: 'list',
             icon_size: 'medium'

@@ -1,9 +1,9 @@
-# Box (`juc_sdc:box`)
+# Box (`juc_sdc_drupal_module:box`)
 
 A dedicated single-item layout and styling wrapper component for Drupal Single Directory Components (SDC).
 
 ## Purpose
-While `juc_sdc:group` orchestrates **multiple** items (with flex direction, flex gap, and multi-child distribution), `juc_sdc:box` is designed specifically to wrap a **single** component or content item to provide:
+While `juc_sdc_drupal_module:group` orchestrates **multiple** items (with flex direction, flex gap, and multi-child distribution), `juc_sdc_drupal_module:box` is designed specifically to wrap a **single** component or content item to provide:
 1. **Positioning & Alignment**: Center an SDC (e.g., centering a button, badge, or card) or align it left/right.
 2. **Inner Padding**: Add padding (`xs` / 8px, `sm` / 16px, `md` / 32px, `lg` / 64px, `xl` / 128px) around an element.
 3. **Max Width & Boundaries**: Constrain an element with responsive max-width presets (`sm`, `md`, `lg`, `xl`, `2xl`, `prose`, etc.) and optional centering (`mx-auto`).
@@ -30,7 +30,7 @@ While `juc_sdc:group` orchestrates **multiple** items (with flex direction, flex
 
 ### Centering a Button
 ```twig
-{% embed 'juc_sdc:box' with {
+{% embed 'juc_sdc_drupal_module:box' with {
   align: 'center',
   padding: 'sm'
 } %}
@@ -42,7 +42,7 @@ While `juc_sdc:group` orchestrates **multiple** items (with flex direction, flex
 
 ### Wrapping a Card with a Background, Padding, and Max-Width
 ```twig
-{% embed 'juc_sdc:box' with {
+{% embed 'juc_sdc_drupal_module:box' with {
   max_width: 'md',
   box_align: 'center',
   padding: 'md',

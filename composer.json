@@ -1,9 +1,9 @@
 {
-  "name": "juc1/juc_sdc",
+  "name": "juc1/juc-sdc-drupal-module",
   "description": "Custom Single Directory Components (SDC) for Drupal 10.3 and Drupal 11.",
   "type": "drupal-module",
   "license": "MIT",
-  "homepage": "https://github.com/Juc1/juc_sdc",
+  "homepage": "https://github.com/Juc1/juc-sdc-drupal-module",
   "authors": [
     {
       "name": "Juc1",
@@ -11,8 +11,8 @@
     }
   ],
   "support": {
-    "issues": "https://github.com/Juc1/juc_sdc/issues",
-    "source": "https://github.com/Juc1/juc_sdc"
+    "issues": "https://github.com/Juc1/juc-sdc-drupal-module/issues",
+    "source": "https://github.com/Juc1/juc-sdc-drupal-module"
   },
   "require": {
     "drupal/core": "^10.3 || ^11"

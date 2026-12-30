@@ -1,4 +1,4 @@
-# WaveSurfer Audio Player (`juc_sdc:wavesurfer`)
+# WaveSurfer Audio Player (`juc_sdc_drupal_module:wavesurfer`)
 
 An interactive SoundCloud-style audio waveform player component for Drupal Single Directory Components (SDC) powered by [WaveSurfer.js](https://wavesurfer.xyz/).
 
@@ -13,7 +13,7 @@ An interactive SoundCloud-style audio waveform player component for Drupal Singl
   - Scrub hover indicator showing timestamp preview under cursor.
   - Optional inline direct file download button.
 - **Responsive**: Adapts gracefully across mobile, tablet, and desktop viewports.
-- **Self-Contained Library**: Bundles its own CSS and minified WaveSurfer.js behavior via `juc_sdc/wavesurfer`.
+- **Self-Contained Library**: Bundles its own CSS and minified WaveSurfer.js behavior via `juc_sdc_drupal_module/wavesurfer`.
 
 ## Props
 
@@ -29,12 +29,12 @@ An interactive SoundCloud-style audio waveform player component for Drupal Singl
 
 ```twig
 {# Basic usage #}
-{{ include('juc_sdc:wavesurfer', {
+{{ include('juc_sdc_drupal_module:wavesurfer', {
   src: 'https://example.com/audio/episode-1.mp3'
 }) }}
 
 {# With pre-computed peaks & formatted duration (instant ~10ms load) #}
-{{ include('juc_sdc:wavesurfer', {
+{{ include('juc_sdc_drupal_module:wavesurfer', {
   src: mp3_url,
   peaks: item.peaks,
   duration: item.duration,
@@ -43,7 +43,7 @@ An interactive SoundCloud-style audio waveform player component for Drupal Singl
 }) }}
 
 {# Without download button #}
-{{ include('juc_sdc:wavesurfer', {
+{{ include('juc_sdc_drupal_module:wavesurfer', {
   src: node.field_mp3_link.0.url,
   downloadable: false
 }) }}

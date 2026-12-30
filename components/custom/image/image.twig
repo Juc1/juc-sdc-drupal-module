@@ -1,9 +1,9 @@
 {#
 /**
  * @file
- * Responsive image component (`juc_sdc:image`).
+ * Responsive image component (`juc_sdc_drupal_module:image`).
  *
- * Moved from `pagesoh/components/custom/image/image.twig` into `juc_sdc` so the
+ * Moved from `pagesoh/components/custom/image/image.twig` into `juc_sdc_drupal_module` so the
  * component is provided by a module instead of a theme. Renders a responsive
  * `<figure>` wrapping `canvas:image` with optional aspect ratio, corner radius,
  * hover-zoom link wrapper, and `<figcaption>`.
@@ -63,7 +63,7 @@
       any `{% block %}` as a component slot and throws a Twig\Error\SyntaxError
       unless it is declared under `slots:` in `image.component.yml` (and `media`
       cannot be declared as a slot because it is already a prop). Rendering the
-      image markup directly keeps `juc_sdc:image` prop-only and Canvas-valid.
+      image markup directly keeps `juc_sdc_drupal_module:image` prop-only and Canvas-valid.
     #}
     {% if url is not empty %}
       <a href="{{ url }}" class="{{ link_class }}">

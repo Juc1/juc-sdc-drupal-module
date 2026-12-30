@@ -1,6 +1,6 @@
-# Moved from pagesoh theme (`components/custom/image`) into `juc_sdc` so all
+# Moved from pagesoh theme (`components/custom/image`) into `juc_sdc_drupal_module` so all
 # reusable SDCs live in modules rather than themes.
-# Updated `group` to `Custom` and added `status: stable` to match `juc_sdc`
+# Updated `group` to `Custom` and added `status: stable` to match `juc_sdc_drupal_module`
 # conventions while keeping every prop name and enum identical for drop-in Canvas
 # migration.
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json

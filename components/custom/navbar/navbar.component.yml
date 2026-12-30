@@ -1,10 +1,10 @@
-# Moved from pagesoh theme (`components/custom/navbar`) into `juc_sdc` so all
+# Moved from pagesoh theme (`components/custom/navbar`) into `juc_sdc_drupal_module` so all
 # active SDCs are provided by a module instead of a theme.
 # Added explicit `properties: {}` under `props` to eliminate the Drupal 11.4
 # PHP warning (`Undefined array key "properties" in ComponentValidator.php:339`)
 # triggered when `props: { type: object }` omits `properties`.
 # Added `core/drupal` and `core/once` dependencies so `navbar.js` (and its
-# `juc_sdc/lib/component.js` helper) always loads after Drupal behaviors & once.
+# `juc_sdc_drupal_module/lib/component.js` helper) always loads after Drupal behaviors & once.
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Navbar
 group: Custom

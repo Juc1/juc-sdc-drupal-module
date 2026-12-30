@@ -1,4 +1,4 @@
-# Image (`juc_sdc:image`)
+# Image (`juc_sdc_drupal_module:image`)
 
 Responsive `<figure>` image component supporting Drupal Canvas image fields, aspect-ratio cropping, corner radii, optional link wrapping with subtle hover zoom, and captions.
 

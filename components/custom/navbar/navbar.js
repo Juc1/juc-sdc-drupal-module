@@ -1,6 +1,6 @@
-// Moved from pagesoh theme (`components/custom/navbar/navbar.js`) into `juc_sdc`.
+// Moved from pagesoh theme (`components/custom/navbar/navbar.js`) into `juc_sdc_drupal_module`.
 // Adjusted relative ES module imports from `../../../lib/...` to `../../lib/...`
-// so `juc_sdc:navbar` resolves its helpers directly from `juc_sdc/lib/` with no
+// so `juc_sdc_drupal_module:navbar` resolves its helpers directly from `juc_sdc_drupal_module/lib/` with no
 // dependency on any theme.
 import { ComponentType, ComponentInstance } from "../../lib/component.js";
 import { measureScrollbarAndObserve } from "../../lib/measureScrollbar.js";

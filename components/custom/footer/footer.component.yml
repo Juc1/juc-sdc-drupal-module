@@ -1,4 +1,4 @@
-# Moved from pagesoh theme (`components/custom/footer`) into `juc_sdc` so all
+# Moved from pagesoh theme (`components/custom/footer`) into `juc_sdc_drupal_module` so all
 # active SDCs are provided by a module rather than a theme.
 # Kept the `align` prop and all 4 slot machine names (`footer_first`,
 # `footer_last`, `footer_utility_first`, `footer_utility_last`) identical so

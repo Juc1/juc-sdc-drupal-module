@@ -1,4 +1,4 @@
-# Moved from pagesoh theme (`components/custom/social-share`) into `juc_sdc` so
+# Moved from pagesoh theme (`components/custom/social-share`) into `juc_sdc_drupal_module` so
 # reusable SDCs are provided by a module instead of a theme.
 # Added optional `button_container_classes` prop (already consumed by
 # social-share.twig and passed by node--podcast-episode--full.html.twig) so it

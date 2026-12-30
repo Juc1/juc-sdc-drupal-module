@@ -11,7 +11,7 @@
  */
 #}
 
-{{ attach_library('juc_sdc/wavesurfer') }}
+{{ attach_library('juc_sdc_drupal_module/wavesurfer') }}
 
 {% set audio_src = src|default(url)|default('')|render|striptags|trim %}
 {% set show_download = downloadable is not defined or downloadable ? true : false %}

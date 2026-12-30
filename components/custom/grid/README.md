@@ -1,10 +1,10 @@
-# Grid (`juc_sdc:grid`)
+# Grid (`juc_sdc_drupal_module:grid`)
 
 A lightweight, responsive CSS Grid layout container for creating equal-width columns and equal-height card rows without page-section overhead.
 
 ---
 
-## Why Use `juc_sdc:grid`?
+## Why Use `juc_sdc_drupal_module:grid`?
 
 * **Equal-Height Rows by Default**: Sets `items-stretch` out of the box so child cards automatically match the height of the tallest card in the row.
 * **Equal-Width Columns**: Uses native CSS Grid tracks (`1fr 1fr 1fr`) ensuring cards don't shrink or stretch unevenly based on content.
@@ -37,7 +37,7 @@ A lightweight, responsive CSS Grid layout container for creating equal-width col
 ## Twig Usage Example
 
 ```twig
-{% embed 'juc_sdc:grid' with {
+{% embed 'juc_sdc_drupal_module:grid' with {
   columns: '3',
   gap: 'md',
 } %}

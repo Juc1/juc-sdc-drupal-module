@@ -1,10 +1,10 @@
-# Group (`juc_sdc:group`)
+# Group (`juc_sdc_drupal_module:group`)
 
 A flexible, responsive flexbox layout container component for Drupal Single Directory Components (SDC).
 
 > **When to use Group vs. Box**:
-> - Use **`juc_sdc:group`** for **2 or more items** that need flex direction (row/column/responsive) and gap spacing between them.
-> - Use **`juc_sdc:box`** when you want to wrap a **single component** to apply alignment/centering, padding, max-width, or background colors without multi-item flex overhead.
+> - Use **`juc_sdc_drupal_module:group`** for **2 or more items** that need flex direction (row/column/responsive) and gap spacing between them.
+> - Use **`juc_sdc_drupal_module:box`** when you want to wrap a **single component** to apply alignment/centering, padding, max-width, or background colors without multi-item flex overhead.
 
 ## Origins & Evolution
 Originally forked from `byte_theme/components/group` and enhanced for cross-application layout needs.
@@ -29,7 +29,7 @@ Originally forked from `byte_theme/components/group` and enhanced for cross-appl
 ## Usage in Twig
 
 ```twig
-{% embed 'juc_sdc:group' with {
+{% embed 'juc_sdc_drupal_module:group' with {
   flex_direction: 'responsive-md',
   flex_gap: 'md',
   items_align: 'center'
