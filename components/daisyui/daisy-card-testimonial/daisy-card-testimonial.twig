@@ -15,6 +15,8 @@
 {% set card_quote_size = quote_size|default('xl') %}
 {% set card_background = background|default('base-200') %}
 {% set card_style = style|default('default') %}
+{% set card_border_width = border_width|default('default') %}
+{% set card_border_color = border_color|default('default') %}
 {% set card_size = size|default('lg') %}
 {% set card_shadow = shadow|default('none') %}
 {% set card_margin = margin_block_end|default('0') %}
@@ -39,6 +41,30 @@
   default: '',
   border: 'card-border',
   dash: 'card-dash'
+} %}
+
+{# Border width classes (matching daisy-card-teaser) #}
+{% set border_width_classes = {
+  default: '',
+  '1': 'border',
+  '2': 'border-2',
+  '4': 'border-4'
+} %}
+
+{# Curated semantic DaisyUI border color classes (matching daisy-card-teaser).
+   Includes theme-adaptive opacity tokens (border-base-content/10, /15, /25) so subtle
+   neutral borders adapt automatically across all light and dark themes. #}
+{% set border_color_classes = {
+  default: '',
+  'base-200': 'border-base-200',
+  'base-300': 'border-base-300',
+  'base-content/10': 'border-base-content/10',
+  'base-content/15': 'border-base-content/15',
+  'base-content/25': 'border-base-content/25',
+  primary: 'border-primary',
+  secondary: 'border-secondary',
+  accent: 'border-accent',
+  neutral: 'border-neutral'
 } %}
 
 {# Padding size classes #}
@@ -85,13 +111,17 @@
   '128': 'mb-20 md:mb-24 xl:mb-32'
 } %}
 
-{# Outer .card classes #}
+{# Outer .card classes: automatically enable card-border if an explicit border_width
+   or border_color is chosen while style is still 'default'. #}
 {% set classes = [
   'card',
   'relative w-full',
   height_classes[card_height]|default('h-full'),
   background_classes[card_background]|default(background_classes['base-200']),
   style_classes[card_style]|default(''),
+  card_style not in ['border', 'dash'] and (card_border_width in ['1', '2', '4'] or card_border_color != 'default') ? 'card-border' : '',
+  border_width_classes[card_border_width]|default(''),
+  border_color_classes[card_border_color]|default(''),
   size_classes[card_size]|default('card-lg'),
   shadow_classes[card_shadow]|default('shadow-none'),
   margin_classes[card_margin]|default('mb-0')

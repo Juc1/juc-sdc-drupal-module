@@ -200,35 +200,34 @@ props:
       type: string
       title: Border Color
       description: "Border color when using Bordered/Dashed style or setting a custom border."
+      # Curated to card-appropriate semantic DaisyUI tokens only:
+      # - Removed hardcoded CSS colors ('gainsboro', 'silver') which break dark/tinted themes.
+      # - Removed status colors ('info', 'success', 'warning', 'error') which belong on alerts/badges.
+      # - Added theme-adaptive opacity tokens ('base-content/10', 'base-content/15', 'base-content/25')
+      #   for subtle neutral hairlines across both light and dark themes.
       enum:
         - default
         - base-200
         - base-300
+        - "base-content/10"
+        - "base-content/15"
+        - "base-content/25"
         - primary
         - secondary
         - accent
         - neutral
-        - info
-        - success
-        - warning
-        - error
-        - gainsboro
-        - silver
       default: default
       meta:enum:
         default: "Default (Base 200)"
         base-200: "Base 200"
         base-300: "Base 300"
+        "base-content/10": "Subtle 10% (border-base-content/10)"
+        "base-content/15": "Subtle 15% (border-base-content/15)"
+        "base-content/25": "Subtle 25% (border-base-content/25)"
         primary: "Primary"
         secondary: "Secondary"
         accent: "Accent"
         neutral: "Neutral"
-        info: "Info"
-        success: "Success"
-        warning: "Warning"
-        error: "Error"
-        gainsboro: "Gainsboro"
-        silver: "Silver"
       examples:
         - default
     size:
@@ -302,14 +301,18 @@ props:
       type: string
       title: Top Border Color
       description: "Color token for the 10px top border accent."
+      # Removed hardcoded CSS colors ('gainsboro', 'silver') and added theme-adaptive
+      # DaisyUI opacity tokens ('base-content/10', 'base-content/15', 'base-content/25')
+      # to stay consistent with border_color above and adapt across all light/dark themes.
       enum:
         - primary
         - secondary
         - accent
         - neutral
         - base-300
-        - gainsboro
-        - silver
+        - "base-content/10"
+        - "base-content/15"
+        - "base-content/25"
       default: primary
       meta:enum:
         primary: Primary
@@ -317,8 +320,9 @@ props:
         accent: Accent
         neutral: Neutral
         base-300: Base 300
-        gainsboro: Gainsboro
-        silver: Silver
+        "base-content/10": "Subtle 10% (border-t-base-content/10)"
+        "base-content/15": "Subtle 15% (border-t-base-content/15)"
+        "base-content/25": "Subtle 25% (border-t-base-content/25)"
       examples:
         - primary
     card_classes:

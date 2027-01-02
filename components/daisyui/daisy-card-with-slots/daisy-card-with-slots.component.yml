@@ -88,6 +88,55 @@ props:
         overlay: "Image overlay (image-full)"
       examples:
         - full
+    # Border width & curated semantic DaisyUI border color props matching daisy-card-teaser.
+    # Includes theme-adaptive opacity tokens (base-content/10, /15, /25) for subtle borders
+    # across both light and dark themes.
+    border_width:
+      type: string
+      title: Border Width
+      description: "Border thickness when using Bordered/Dashed style or setting a custom border."
+      enum:
+        - default
+        - "1"
+        - "2"
+        - "4"
+      default: default
+      meta:enum:
+        default: "Default (1px)"
+        "1": "1px"
+        "2": "2px"
+        "4": "4px"
+      examples:
+        - default
+    border_color:
+      type: string
+      title: Border Color
+      description: "Border color when using Bordered/Dashed style or setting a custom border."
+      enum:
+        - default
+        - base-200
+        - base-300
+        - "base-content/10"
+        - "base-content/15"
+        - "base-content/25"
+        - primary
+        - secondary
+        - accent
+        - neutral
+      default: default
+      meta:enum:
+        default: "Default (Base 200)"
+        base-200: "Base 200"
+        base-300: "Base 300"
+        "base-content/10": "Subtle 10% (border-base-content/10)"
+        "base-content/15": "Subtle 15% (border-base-content/15)"
+        "base-content/25": "Subtle 25% (border-base-content/25)"
+        primary: "Primary"
+        secondary: "Secondary"
+        accent: "Accent"
+        neutral: "Neutral"
+      examples:
+        - default
     size:
       type: string
       title: Size
@@ -159,12 +208,16 @@ props:
       type: string
       title: Top Border Color
       description: "Color token for the 10px top border accent."
+      # Added theme-adaptive DaisyUI opacity tokens (base-content/10, /15, /25) matching daisy-card-teaser
       enum:
         - primary
         - secondary
         - accent
         - neutral
         - base-300
+        - "base-content/10"
+        - "base-content/15"
+        - "base-content/25"
       default: primary
       meta:enum:
         primary: Primary
@@ -172,6 +225,9 @@ props:
         accent: Accent
         neutral: Neutral
         base-300: Base 300
+        "base-content/10": "Subtle 10% (border-t-base-content/10)"
+        "base-content/15": "Subtle 15% (border-t-base-content/15)"
+        "base-content/25": "Subtle 25% (border-t-base-content/25)"
       examples:
         - primary
     card_classes:

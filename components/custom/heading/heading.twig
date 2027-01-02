@@ -9,6 +9,11 @@
 {% set heading_font_style = font_style|default('default') %}
 {% set has_url = url is not empty and url != 'No URL' ? 'yes' : 'no' %}
 
+{#
+  Note on `textColor.default`: intentionally left empty (`''`) instead of `text-inherit`
+  so Tailwind's `@layer utilities` does not override the theme's `@layer base` display
+  heading colors (`h1`, `h2`, `h3` -> `text-primary`; `h4`–`h6` -> inherited).
+#}
 {% set heading_variants =
   html_cva(
     variants: {
@@ -18,7 +23,7 @@
         right: 'text-right'
       },
       textColor: {
-        default: 'text-inherit',
+        default: '',
         inverted: 'text-base-100',
         primary: 'text-primary'
       },

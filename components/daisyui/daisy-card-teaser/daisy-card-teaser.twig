@@ -83,20 +83,21 @@
   '4': 'border-4'
 } %}
 
+{# Border color class map: curated to card-appropriate semantic DaisyUI v5 tokens only.
+   Removed hardcoded CSS colors ('gainsboro', 'silver') and status colors ('info',
+   'success', 'warning', 'error'); 'base-content/10', 'base-content/15', and
+   'base-content/25' provide theme-adaptive subtle neutral borders across all themes. #}
 {% set border_color_classes = {
   default: '',
   'base-200': 'border-base-200',
   'base-300': 'border-base-300',
+  'base-content/10': 'border-base-content/10',
+  'base-content/15': 'border-base-content/15',
+  'base-content/25': 'border-base-content/25',
   primary: 'border-primary',
   secondary: 'border-secondary',
   accent: 'border-accent',
-  neutral: 'border-neutral',
-  info: 'border-info',
-  success: 'border-success',
-  warning: 'border-warning',
-  error: 'border-error',
-  gainsboro: 'border-[gainsboro]',
-  silver: 'border-[silver]'
+  neutral: 'border-neutral'
 } %}
 
 {% set size_classes = {
@@ -124,14 +125,18 @@
   '2:1': 'aspect-2/1'
 } %}
 
+{# Top accent border color map: uses semantic DaisyUI v5 tokens only.
+   Replaced hardcoded 'gainsboro'/'silver' with theme-adaptive 'base-content/10',
+   'base-content/15', and 'base-content/25' opacity tokens. #}
 {% set border_top_color_classes = {
   primary: 'border-t-primary',
   secondary: 'border-t-secondary',
   accent: 'border-t-accent',
   neutral: 'border-t-neutral',
   'base-300': 'border-t-base-300',
-  gainsboro: 'border-t-[gainsboro]',
-  silver: 'border-t-[silver]'
+  'base-content/10': 'border-t-base-content/10',
+  'base-content/15': 'border-t-base-content/15',
+  'base-content/25': 'border-t-base-content/25'
 } %}
 
 {% set height_classes = {
@@ -139,7 +144,8 @@
   full: 'h-full self-stretch'
 } %}
 
-{# Build card class list #}
+{# Build card class list: auto-enable card-border when either border_width or border_color
+   is explicitly set on non-bordered card styles. #}
 {% set classes = [
   'card',
   'w-full',
@@ -148,7 +154,7 @@
   'transition duration-300',
   orientation_classes[card_orientation]|default(''),
   style_classes[card_style]|default(''),
-  card_style not in ['border', 'dash'] and card_border_width in ['1', '2', '4'] ? 'card-border' : '',
+  card_style not in ['border', 'dash'] and (card_border_width in ['1', '2', '4'] or card_border_color != 'default') ? 'card-border' : '',
   border_width_classes[card_border_width]|default(''),
   border_color_classes[card_border_color]|default(''),
   background_classes[card_background]|default(background_classes.default),

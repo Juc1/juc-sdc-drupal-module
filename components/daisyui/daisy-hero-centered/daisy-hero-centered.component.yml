@@ -53,6 +53,55 @@ props:
       default: base-200
       examples:
         - base-200
+    # Optional hero border width & curated semantic DaisyUI border color props matching
+    # daisy-card-teaser. Defaults to no border (none + default) so existing heroes remain
+    # unchanged; selecting either a width or a color automatically activates the border.
+    border_width:
+      type: string
+      title: Border Width
+      description: "Optional border thickness around the hero container."
+      enum:
+        - none
+        - "1"
+        - "2"
+        - "4"
+      default: none
+      meta:enum:
+        none: "None"
+        "1": "1px"
+        "2": "2px"
+        "4": "4px"
+      examples:
+        - none
+    border_color:
+      type: string
+      title: Border Color
+      description: "Curated semantic DaisyUI border color (automatically applies a 1px border if Border Width is None)."
+      enum:
+        - default
+        - base-200
+        - base-300
+        - "base-content/10"
+        - "base-content/15"
+        - "base-content/25"
+        - primary
+        - secondary
+        - accent
+        - neutral
+      default: default
+      meta:enum:
+        default: "Default (Base 300 when bordered)"
+        base-200: "Base 200"
+        base-300: "Base 300"
+        "base-content/10": "Subtle 10% (border-base-content/10)"
+        "base-content/15": "Subtle 15% (border-base-content/15)"
+        "base-content/25": "Subtle 25% (border-base-content/25)"
+        primary: "Primary"
+        secondary: "Secondary"
+        accent: "Accent"
+        neutral: "Neutral"
+      examples:
+        - default
     min_height:
       type: string
       title: Minimum Height

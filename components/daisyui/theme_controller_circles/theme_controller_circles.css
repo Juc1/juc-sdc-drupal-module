@@ -12,3 +12,13 @@
 :root *::after {
   transition: background-color 3s ease, color 3s ease, border-color 3s ease, fill 3s ease, stroke 3s ease;
 }
+
+/**
+ * Hide native browser radio button chrome on the circular theme controller swatches.
+ * Kept in the SDC stylesheet (in addition to Tailwind's `appearance-none` class)
+ * so the component stays self-contained even if the host theme hasn't rebuilt Tailwind.
+ */
+input[type="radio"].theme-controller {
+  -webkit-appearance: none;
+  appearance: none;
+}

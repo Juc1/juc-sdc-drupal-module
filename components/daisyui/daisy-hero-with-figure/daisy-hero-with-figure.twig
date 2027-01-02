@@ -17,6 +17,9 @@
 {# Prop Normalization #}
 {% set is_media_right = media_position|default('left') == 'right' %}
 {% set is_mobile_reverse = mobile_order|default('media-first') == 'content-first' %}
+{% set hero_border_width = border_width|default('none') %}
+{% set hero_border_color = border_color|default('default') %}
+{% set has_hero_border = hero_border_width != 'none' or hero_border_color != 'default' %}
 
 {# Updated asset path after merging daisyui_sdc into juc_sdc_drupal_module/components/daisyui #}
 {% set default_media = {
@@ -67,6 +70,27 @@
 {# Content Layout Classes #}
 {% set content_layout_classes = (is_mobile_reverse ? 'flex-col-reverse' : 'flex-col') ~ (is_media_right ? ' lg:flex-row-reverse' : ' lg:flex-row') ~ ' gap-8 lg:gap-16' %}
 
+{# Border width & curated semantic DaisyUI border color maps (matching daisy-card-teaser).
+   Includes theme-adaptive opacity tokens (border-base-content/10, /15, /25) via CSS color-mix(). #}
+{% set border_width_map = {
+  '1': 'border',
+  '2': 'border-2',
+  '4': 'border-4'
+} %}
+
+{% set border_color_map = {
+  default: 'border-base-300',
+  'base-200': 'border-base-200',
+  'base-300': 'border-base-300',
+  'base-content/10': 'border-base-content/10',
+  'base-content/15': 'border-base-content/15',
+  'base-content/25': 'border-base-content/25',
+  primary: 'border-primary',
+  secondary: 'border-secondary',
+  accent: 'border-accent',
+  neutral: 'border-neutral'
+} %}
+
 {# Container Attributes #}
 {% set hero_attributes = (attributes is defined and attributes is not empty ? attributes : create_attribute())
   .addClass([
@@ -76,8 +100,10 @@
     'w-full',
     'overflow-hidden',
     height_map[min_height|default('medium')]|default('min-h-[50vh]'),
-    bg_map[background_color|default('base-200')]|default('bg-base-200 text-base-content')
-  ])
+    bg_map[background_color|default('base-200')]|default('bg-base-200 text-base-content'),
+    has_hero_border ? border_width_map[hero_border_width]|default('border') : '',
+    has_hero_border ? border_color_map[hero_border_color]|default('border-base-300') : ''
+  ]|filter(v => v is not empty))
 %}
 
 {% if data_theme is defined and data_theme is not empty and data_theme != 'default' %}

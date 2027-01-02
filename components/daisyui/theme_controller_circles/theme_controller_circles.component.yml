@@ -1,8 +1,50 @@
 name: Theme Controller Circles
-description: Five colored circles for controlling theme/animation states.
+description: Up to five colored circular radio buttons for switching DaisyUI themes via data-theme and --color-primary tokens.
+# Five scalar string props (theme_1 through theme_5) are used instead of an array prop
+# so that Drupal Canvas and Display Builder / UI Patterns can expose each slot as an
+# individual editable field in the visual UI. All props are optional: omitted props fall
+# back to the component defaults in Twig, while passing an empty string omits that circle.
 props:
   type: object
-  properties: {}
+  properties:
+    theme_1:
+      type: string
+      title: Theme 1
+      description: DaisyUI theme name for the 1st circle button (sets both data-theme and input value). Leave empty to hide this button.
+      # Updated default from 'orange' to renamed theme 'tangerine'
+      default: tangerine
+      examples:
+        - tangerine
+    theme_2:
+      type: string
+      title: Theme 2
+      description: DaisyUI theme name for the 2nd circle button (sets both data-theme and input value). Leave empty to hide this button.
+      default: periwinkle
+      examples:
+        - periwinkle
+    theme_3:
+      type: string
+      title: Theme 3
+      description: DaisyUI theme name for the 3rd circle button (sets both data-theme and input value). Leave empty to hide this button.
+      default: coffee
+      examples:
+        - coffee
+    theme_4:
+      type: string
+      title: Theme 4
+      description: DaisyUI theme name for the 4th circle button (sets both data-theme and input value). Leave empty to hide this button.
+      default: coral
+      examples:
+        - coral
+    theme_5:
+      type: string
+      title: Theme 5
+      description: DaisyUI theme name for the 5th circle button (sets both data-theme and input value). Leave empty to hide this button.
+      # Updated default from 'aqua' to renamed theme 'mermaid'
+      default: mermaid
+      examples:
+        - mermaid
 libraryOverrides:
+  # Auto-discovered theme_controller_circles.js uses Drupal.behaviors, so depend on core/drupal.
   dependencies:
     - core/drupal

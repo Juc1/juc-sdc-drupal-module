@@ -1,46 +1,59 @@
-<fieldset class="fieldset flex flex-row flex-wrap justify-between w-full p-2 md:p-4 rounded-box">
-  <input 
-    type="radio" 
-    name="theme-radios" 
-    class="theme-controller w-8 h-8 md:!w-10 md:!h-10 rounded-full border-2 border-white cursor-pointer hover:scale-110 transition-transform checked:ring-2 checked:ring-offset-2 checked:ring-white" 
-    style="background-color: #FF8F00; appearance: none;" 
-    value="orange" 
-    aria-label="Orange"
-  />
-  
-  <input 
-    type="radio" 
-    name="theme-radios" 
-    class="theme-controller w-8 h-8 md:!w-10 md:!h-10 rounded-full border-2 border-white cursor-pointer hover:scale-110 transition-transform checked:ring-2 checked:ring-offset-2 checked:ring-white" 
-    style="background-color: #FF9FA0; appearance: none;" 
-    value="retro" 
-    aria-label="Retro (Pink)"
-  />
-  
-  <input 
-    type="radio" 
-    name="theme-radios" 
-    class="theme-controller w-8 h-8 md:!w-10 md:!h-10 rounded-full border-2 border-white cursor-pointer hover:scale-110 transition-transform checked:ring-2 checked:ring-offset-2 checked:ring-white" 
-    style="background-color: #DB924C; appearance: none;" 
-    value="coffee" 
-    aria-label="Coffee (Brown)"
-  />
-  
-  <input 
-    type="radio" 
-    name="theme-radios" 
-    class="theme-controller w-8 h-8 md:!w-10 md:!h-10 rounded-full border-2 border-white cursor-pointer hover:scale-110 transition-transform checked:ring-2 checked:ring-offset-2 checked:ring-white" 
-    style="background-color: #F43098; appearance: none;" 
-    value="valentine" 
-    aria-label="Valentine (Pink)"
-  />
-  
-  <input 
-    type="radio" 
-    name="theme-radios" 
-    class="theme-controller w-8 h-8 md:!w-10 md:!h-10 rounded-full border-2 border-white cursor-pointer hover:scale-110 transition-transform checked:ring-2 checked:ring-offset-2 checked:ring-white" 
-    style="background-color: #13ECF3; appearance: none;" 
-    value="aqua" 
-    aria-label="Aqua (Blue)"
-  />
-</fieldset>
+{#
+  Theme Controller Circles SDC
+
+  Renders up to 5 circular radio buttons driven by the `theme_1`..`theme_5` props
+  defined in `theme_controller_circles.component.yml`.
+
+  Fallback & omission behavior:
+  - Drupal's core SDC `include()` does not auto-populate `default:` values from the
+    `.component.yml` schema when props are omitted, so each slot checks `is defined`
+    and falls back to its default theme name.
+  - Passing an empty string (e.g. `theme_5: ''`) is treated as "defined but empty"
+    and filtered out, allowing callers to render fewer than 5 buttons if needed.
+
+  Styling behavior:
+  - Each radio scopes its own DaisyUI theme via `data-theme="{{ theme }}"` so that
+    `bg-primary` resolves to that theme's `--color-primary` token regardless of the
+    active theme on `<html>`.
+  - `appearance-none` (also backed up in `theme_controller_circles.css`) hides native
+    radio chrome while keeping keyboard navigation and accessibility intact.
+#}
+{# Updated fallback theme names: orange -> tangerine, aqua -> mermaid #}
+{% set themes = [
+  theme_1 is defined ? theme_1 : 'tangerine',
+  theme_2 is defined ? theme_2 : 'periwinkle',
+  theme_3 is defined ? theme_3 : 'coffee',
+  theme_4 is defined ? theme_4 : 'coral',
+  theme_5 is defined ? theme_5 : 'mermaid',
+]|map(t => t ? t|trim : '')|filter(t => t is not empty) %}
+
+{# Only render the fieldset when at least one non-empty theme name is provided #}
+{% if themes is not empty %}
+  <fieldset class="fieldset flex flex-row flex-wrap justify-between w-full p-2 md:p-4 rounded-box">
+    {% for theme in themes %}
+      {#
+        Wrap each radio input in DaisyUI's `.tooltip` container with `data-tip` so hovering
+        (or focusing) a circle displays a popup label with the capitalized theme name.
+        The `.tooltip` class must live on a wrapper `<div>` rather than the `<input>` itself
+        because DaisyUI renders tooltips via `::before`/`::after` pseudo-elements (which
+        void `<input>` elements do not reliably support), and keeping `data-theme="{{ theme }}"`
+        strictly on the `<input>` avoids applying a rectangular theme background to the wrapper.
+
+        Each swatch input uses:
+        - `data-theme="{{ theme }}"` + `bg-primary`: pulls the swatch color from that theme's `--color-primary` token
+        - `value="{{ theme }}"`: read by `theme_controller_circles.js` (and DaisyUI `.theme-controller` CSS) to switch `<html data-theme>`
+        - `aria-label="{{ theme|capitalize }}"`: accessible label derived automatically from the theme prop
+      #}
+      <div class="tooltip" data-tip="{{ theme|capitalize }}">
+        <input
+          type="radio"
+          name="theme-radios"
+          data-theme="{{ theme }}"
+          class="theme-controller appearance-none bg-primary w-8 h-8 md:!w-10 md:!h-10 rounded-full border-2 border-white cursor-pointer hover:scale-110 transition-transform checked:ring-2 checked:ring-offset-2 checked:ring-white block"
+          value="{{ theme }}"
+          aria-label="{{ theme|capitalize }}"
+        />
+      </div>
+    {% endfor %}
+  </fieldset>
+{% endif %}

@@ -11,6 +11,8 @@
 {% set card_theme = theme|default('default') %}
 {% set card_variant = variant|default('default') %}
 {% set card_style = style_modifier|default('default') %}
+{% set card_border_width = border_width|default('default') %}
+{% set card_border_color = border_color|default('default') %}
 {% set card_align = header_align|default('left') %}
 {% set is_promoted = promote|default(false) %}
 
@@ -32,6 +34,30 @@
   center: 'text-center items-center'
 } %}
 
+{# Explicit border width overrides (matching daisy-card-teaser) #}
+{% set border_width_classes = {
+  default: '',
+  '1': 'border',
+  '2': 'border-2',
+  '4': 'border-4'
+} %}
+
+{# Curated semantic DaisyUI border color map (matching daisy-card-teaser).
+   Includes theme-adaptive opacity tokens (border-base-content/10, /15, /25) so subtle
+   neutral borders automatically adapt across light and dark themes via CSS color-mix(). #}
+{% set border_color_classes = {
+  default: '',
+  'base-200': 'border-base-200',
+  'base-300': 'border-base-300',
+  'base-content/10': 'border-base-content/10',
+  'base-content/15': 'border-base-content/15',
+  'base-content/25': 'border-base-content/25',
+  primary: 'border-primary',
+  secondary: 'border-secondary',
+  accent: 'border-accent',
+  neutral: 'border-neutral'
+} %}
+
 {% set card_classes = [
   'card',
   'group',
@@ -43,6 +69,8 @@
   'h-full',
   bg_classes[card_variant]|default('bg-card text-card-foreground hover:bg-primary hover:text-white hover:border-primary'),
   style_classes[card_style]|default('shadow-lg border border-border/60 hover:shadow-xl'),
+  border_width_classes[card_border_width]|default(''),
+  border_color_classes[card_border_color]|default(''),
   is_promoted ? 'ring-2 ring-primary border-primary shadow-xl scale-[1.02] z-10' : ''
 ]|filter(v => v is not empty)|join(' ') %}
 

@@ -11,6 +11,8 @@
 
 {% set card_orientation = orientation|default('vertical') %}
 {% set card_style = style|default('full') %}
+{% set card_border_width = border_width|default('default') %}
+{% set card_border_color = border_color|default('default') %}
 {% set card_background = background|default('default') %}
 {% set card_size = size|default('md') %}
 {% set card_shadow = shadow|default('xl') %}
@@ -52,6 +54,30 @@
   overlay: 'image-full'
 } %}
 
+{# Border width classes (matching daisy-card-teaser) #}
+{% set border_width_classes = {
+  default: '',
+  '1': 'border',
+  '2': 'border-2',
+  '4': 'border-4'
+} %}
+
+{# Curated semantic DaisyUI border color classes (matching daisy-card-teaser).
+   Includes theme-adaptive opacity tokens (border-base-content/10, /15, /25) for subtle
+   neutral hairlines across both light and dark themes. #}
+{% set border_color_classes = {
+  default: '',
+  'base-200': 'border-base-200',
+  'base-300': 'border-base-300',
+  'base-content/10': 'border-base-content/10',
+  'base-content/15': 'border-base-content/15',
+  'base-content/25': 'border-base-content/25',
+  primary: 'border-primary',
+  secondary: 'border-secondary',
+  accent: 'border-accent',
+  neutral: 'border-neutral'
+} %}
+
 {% set size_classes = {
   sm: 'card-sm',
   md: '',
@@ -82,15 +108,20 @@
   full: 'h-full'
 } %}
 
+{# Top accent border color classes (synced with daisy-card-teaser) #}
 {% set border_top_color_classes = {
   primary: 'border-t-primary',
   secondary: 'border-t-secondary',
   accent: 'border-t-accent',
   neutral: 'border-t-neutral',
-  'base-300': 'border-t-base-300'
+  'base-300': 'border-t-base-300',
+  'base-content/10': 'border-t-base-content/10',
+  'base-content/15': 'border-t-base-content/15',
+  'base-content/25': 'border-t-base-content/25'
 } %}
 
-{# Build class list #}
+{# Build class list: auto-enable card-border when an explicit border_width or border_color
+   is selected on non-bordered card styles (matching daisy-card-teaser). #}
 {% set classes = [
   'card',
   'w-full',
@@ -99,6 +130,9 @@
   'transition duration-300',
   orientation_classes[card_orientation]|default(''),
   style_classes[card_style]|default(''),
+  card_style not in ['border', 'dash'] and (card_border_width in ['1', '2', '4'] or card_border_color != 'default') ? 'card-border' : '',
+  border_width_classes[card_border_width]|default(''),
+  border_color_classes[card_border_color]|default(''),
   background_classes[card_background]|default(background_classes.default),
   size_classes[card_size]|default(''),
   card_shadow == 'none' ? 'shadow-none' : shadow_classes[card_shadow]|default('shadow-xl'),
